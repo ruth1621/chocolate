@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Order - Cakery House</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1 class="logo">Cakery House</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="order-form-section">
+    <form id="order-form">
+      <h2>Place Your Order</h2>
+
+      <label for="item">Item:</label>
+      <input type="text" id="item" name="item" readonly />
+
+      <label for="name">Your Name:</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+      <label for="quantity">Quantity:</label>
+      <input type="number" id="quantity" name="quantity" min="1" value="1" required />
+
+      <label for="notes">Additional Notes:</label>
+      <textarea id="notes" name="notes" rows="3" placeholder="Any special requests?"></textarea>
+
+      <label for="location">Delivery Location:</label>
+      <input type="text" id="location" name="location" placeholder="Enter your delivery address" required />
+      <button type="button" id="get-location-btn">Use Current Location</button>
+      <label for="payment">Payment Method:</label>
+        <select id="payment" name="payment" required>
+          <option value="">-- Select Payment Method --</option>
+          <option value="cash">Cash on Delivery</option>
+          <option value="telebirr">Telebirr</option>
+          <option value="bank">Bank Transfer</option>
+        </select>
+
+        <button type="submit" class="btn">Place Order</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-container">
+      <p>&copy; 2025 Cakery House. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+      <button type="submit">Submit Order</button>
+    </form>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Cakery House. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Prefill the item from URL query param
+    const params = new URLSearchParams(window.location.search);
+    const item = params.get('item');
+    if (item) {
+      document.getElementById('item').value = item;
+    }
+
+    // Use geolocation to fill location input
+    document.getElementById('get-location-btn').addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        alert('Geolocation is not supported by your browser');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude.toFixed(5);
+          const lon = position.coords.longitude.toFixed(5);
+          document.getElementById('location').value = `Lat: ${lat}, Lon: ${lon}`;
+        },
+        () => alert('Unable to retrieve your location')
+      );
+    });
+    // Handle form submit
+    document.getElementById('order-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert(`Thanks for your order of ${document.getElementById('quantity').value} x ${document.getElementById('item').value}!\nWe will contact you soon.`);
+      this.reset();
+      document.getElementById('item').value = item || '';
+    });
+  </script>
+</body>
+</html>
